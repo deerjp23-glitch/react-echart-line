@@ -78,6 +78,8 @@ customECharts.registerMap('china', chinaMap);
 
 `CHART_COLORS`、`timeAxis` / `createTimeAxis`、`getDataZoom` / `SHOW_DATAZOOM_CATEGORIES_COUNT`（`startValue` / `endValue` 按**分类轴下标**计算，用于时间轴会导致可视范围错误）、`createDefaultOption`、`mergeOption`、`prettifyOption`、`clearChartBrush`、`parseBrushRange`、`lightPalette` / `darkPalette` / `resolvePalette`、`BrushMenu`、`StatusOverlay`。
 
+注意：只要 `option.dataZoom` 里包含未禁用的 `type: 'inside'`，ECharts 就会拦截图表区域内的滚轮事件（`preventDefault`），**页面滚动会失效**；`zoomOnMouseWheel: false` / `moveOnMouseWheel: false` 只能关掉图表自身的缩放与平移，拦不住这一步。需要页面能滚动时，不要传 `inside`，或给它加 `disabled: true`。
+
 ## SSR
 
 组件不在模块加载时访问 `window` / `localStorage`；ECharts 初始化发生在 effect 中，SSR 阶段只渲染容器。服务端渲染时图表区域为空。

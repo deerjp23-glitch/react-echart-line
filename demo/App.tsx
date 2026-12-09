@@ -1,7 +1,6 @@
 import { useMemo, useState } from 'react';
 import {
   CHART_COLORS,
-  getDataZoom,
   ReactECharts,
   timeAxis,
   type ECOption,
@@ -43,7 +42,6 @@ export const App = () => {
       ({
         xAxis: { type: 'category', data: categoryData.map((item) => item.name) },
         yAxis: { type: 'value' },
-        dataZoom: getDataZoom(categoryData.length),
         series: [
           {
             name: '会话数',
