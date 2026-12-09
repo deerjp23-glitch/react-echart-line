@@ -5,8 +5,10 @@
   "license": "MIT",
   "type": "module",
   "sideEffects": [
-    "./dist/index.js",
-    "./dist/index.cjs"
+    "./dist/**/*.js",
+    "./dist/**/*.cjs",
+    "./src/index.ts",
+    "./src/register.ts"
   ],
   "files": [
     "dist",
